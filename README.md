@@ -4,11 +4,11 @@
 
 This project has two components:
 
-1. **Component A: API Service**
-2. **Component B: Client/Worker Service**
+- **Component A: TCP Server** (listens for connections)
+- **Component B: TCP Client/Worker** (connects and exchanges messages)
 
-### Architecture Diagram
+### Diagram
 
 flowchart LR
-  B[Component B: Client/Worker] -->|HTTP REST (JSON)| A[Component A: API Service]
-  A -->|HTTP Response| B
+  B[Component B: TCP Client/Worker] -->|TCP connect + send messages (:5000)| A[Component A: TCP Server]
+  A -->|TCP responses| B
